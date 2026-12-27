@@ -413,10 +413,10 @@ export const DsaPage = () => {
                             <button
                               type="button"
                               onClick={() => handleToggle(q._id)}
-                              className={`flex-shrink-0 w-4.5 h-4.5 mt-0.5 rounded border flex items-center justify-center transition-all cursor-pointer ${
+                              className={`flex-shrink-0 w-[18px] h-[18px] mt-0.5 rounded-[5px] border-2 flex items-center justify-center transition-all cursor-pointer ${
                                 isDone
                                   ? 'bg-emerald-500 border-emerald-500 text-white shadow-2xs'
-                                  : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500 dark:hover:border-indigo-400 bg-white dark:bg-slate-800'
+                                  : 'border-slate-400 dark:border-slate-500 hover:border-indigo-500 dark:hover:border-indigo-400 bg-white dark:bg-slate-800'
                               }`}
                               aria-label={isDone ? 'Mark unsolved' : 'Mark solved'}
                             >
