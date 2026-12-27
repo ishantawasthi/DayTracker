@@ -413,14 +413,22 @@ export const DsaPage = () => {
                             <button
                               type="button"
                               onClick={() => handleToggle(q._id)}
-                              className={`flex-shrink-0 w-[18px] h-[18px] mt-0.5 rounded-[5px] border-2 flex items-center justify-center transition-all cursor-pointer ${
-                                isDone
-                                  ? 'bg-emerald-500 border-emerald-500 text-white shadow-2xs'
-                                  : 'border-slate-400 dark:border-slate-500 hover:border-indigo-500 dark:hover:border-indigo-400 bg-white dark:bg-slate-800'
-                              }`}
+                              style={{
+                                width: '18px',
+                                height: '18px',
+                                minWidth: '18px',
+                                minHeight: '18px',
+                                borderWidth: '2px',
+                                borderStyle: 'solid',
+                                borderColor: isDone ? '#10b981' : '#94a3b8',
+                                backgroundColor: isDone ? '#10b981' : 'transparent',
+                                borderRadius: '5px',
+                                padding: 0
+                              }}
+                              className="flex-shrink-0 mt-0.5 flex items-center justify-center transition-all cursor-pointer hover:ring-2 hover:ring-indigo-500/40"
                               aria-label={isDone ? 'Mark unsolved' : 'Mark solved'}
                             >
-                              {isDone && <Check className="w-3 h-3 stroke-[3]" />}
+                              {isDone && <Check className="w-3 h-3 text-white stroke-[3]" />}
                             </button>
 
                             <div className="flex-1 min-w-0">
