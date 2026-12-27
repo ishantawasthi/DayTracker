@@ -41,24 +41,43 @@ export const seedDefaultQuestions = async () => {
       }));
       const inserted = await DsaQuestion.insertMany(docs);
 
-      // 5. Build title -> new ID map
+      // 5. Build case-insensitive title -> new ID map (with aliases for removed duplicates)
       const titleToNewId = new Map();
-      inserted.forEach((q) => titleToNewId.set(q.title, q._id));
+      inserted.forEach((q) => titleToNewId.set(q.title.toLowerCase(), q._id));
 
-      // 6. Migrate user progress to new question IDs
+      const duplicateTitleAliases = new Map([
+        ['find number of subarrays with sum k', 'subarray sum equals k'],
+        ['find the union of two sorted arrays', 'find the union and intersection of two sorted arrays'],
+        ['find the intersection of two sorted arrays', 'find the union and intersection of two sorted arrays']
+      ]);
+
+      // 6. Migrate user progress to new question IDs without duplicates
       for (const prog of allProgress) {
         if (!prog.completedQuestions || prog.completedQuestions.length === 0) continue;
         const newCompleted = [];
+        const seenIds = new Set();
+        const addUnique = (id) => {
+          const key = id.toString();
+          if (!seenIds.has(key)) {
+            seenIds.add(key);
+            newCompleted.push(id);
+          }
+        };
+
         for (const oldId of prog.completedQuestions) {
-          const title = oldIdToTitle.get(oldId.toString());
-          if (title && titleToNewId.has(title)) {
-            newCompleted.push(titleToNewId.get(title));
-          } else {
-            // Check if it was a custom question that still exists
-            const customStillExists = await DsaQuestion.exists({ _id: oldId, isCustom: true });
-            if (customStillExists) {
-              newCompleted.push(oldId);
+          const rawTitle = oldIdToTitle.get(oldId.toString());
+          if (rawTitle) {
+            const lowerTitle = rawTitle.toLowerCase();
+            const canonicalTitle = duplicateTitleAliases.get(lowerTitle) || lowerTitle;
+            if (titleToNewId.has(canonicalTitle)) {
+              addUnique(titleToNewId.get(canonicalTitle));
+              continue;
             }
+          }
+          // Check if it was a custom question that still exists
+          const customStillExists = await DsaQuestion.exists({ _id: oldId, isCustom: true });
+          if (customStillExists) {
+            addUnique(oldId);
           }
         }
         prog.completedQuestions = newCompleted;

@@ -2,7 +2,6 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { AppLayout } from './components/layout/AppLayout';
-import { TasksPage } from './pages/TasksPage';
 import { DsaPage } from './pages/DsaPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -26,7 +25,7 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
-// Public Route Guard (Redirects to Tasks if already logged in)
+// Public Route Guard (Redirects to DSA Sheet if already logged in)
 const PublicRoute = ({ children }) => {
   const { token, loading } = useAuth();
   if (loading) return null;
@@ -55,7 +54,7 @@ export const App = () => {
         }
       />
 
-      {/* Core App Tabs: 1. Tasks  2. DSA Sheet */}
+      {/* Core App: DSA Sheet Only */}
       <Route
         path="/"
         element={
@@ -64,16 +63,14 @@ export const App = () => {
           </ProtectedRoute>
         }
       >
-        {/* Tab 1: Tasks (Default Home) */}
-        <Route index element={<TasksPage />} />
-        <Route path="tasks" element={<Navigate to="/" replace />} />
-
-        {/* Tab 2: DSA Sheet */}
-        <Route path="dsa" element={<DsaPage />} />
+        {/* Default Home: DSA Sheet */}
+        <Route index element={<DsaPage />} />
 
         {/* Legacy redirects */}
-        <Route path="habits" element={<Navigate to="/dsa" replace />} />
-        <Route path="progress" element={<Navigate to="/dsa" replace />} />
+        <Route path="dsa" element={<Navigate to="/" replace />} />
+        <Route path="tasks" element={<Navigate to="/" replace />} />
+        <Route path="habits" element={<Navigate to="/" replace />} />
+        <Route path="progress" element={<Navigate to="/" replace />} />
       </Route>
 
       {/* Catch-all redirect to / */}

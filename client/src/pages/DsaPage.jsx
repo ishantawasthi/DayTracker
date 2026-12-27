@@ -392,11 +392,12 @@ export const DsaPage = () => {
                   <div className="divide-y divide-slate-100 dark:divide-slate-800/70 border-t border-slate-100 dark:border-slate-800">
                     {qList.map((q) => {
                       const isDone = completedIds.has(q._id);
-                      // Use direct LeetCode link
-                      const leetcodeUrl =
-                        q.problemUrl && q.problemUrl.includes('leetcode.com')
+                      // Use direct problem link (LeetCode, GFG, etc.)
+                      const problemUrl =
+                        q.problemUrl && /^https?:\/\//.test(q.problemUrl)
                           ? q.problemUrl
                           : `https://leetcode.com/problemset/?search=${encodeURIComponent(q.title.replace(/[\[\(].*?[\]\)]/g, '').trim())}`;
+                      const isGfg = problemUrl.includes('geeksforgeeks.org');
 
                       return (
                         <div
@@ -466,15 +467,19 @@ export const DsaPage = () => {
                               {q.difficulty}
                             </span>
 
-                            {/* LeetCode Question Link */}
+                            {/* Problem Link */}
                             <a
-                              href={leetcodeUrl}
+                              href={problemUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              title="Solve on LeetCode"
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200/50 dark:border-amber-800/40 transition-colors"
+                              title={isGfg ? 'Solve on GeeksforGeeks' : 'Solve on LeetCode'}
+                              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-colors ${
+                                isGfg
+                                  ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border-emerald-200/50 dark:border-emerald-800/40'
+                                  : 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border-amber-200/50 dark:border-amber-800/40'
+                              }`}
                             >
-                              <span className="hidden sm:inline">LeetCode</span>
+                              <span className="hidden sm:inline">{isGfg ? 'GFG' : 'LeetCode'}</span>
                               <ExternalLink className="w-3 h-3" />
                             </a>
 

@@ -54,7 +54,7 @@ export const LoginPage = () => {
             Welcome to DayTrack
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Your personal productivity & life management dashboard
+            Sign in to access your DSA Sheet tracker
           </p>
         </div>
 

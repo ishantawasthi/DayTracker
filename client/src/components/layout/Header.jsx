@@ -1,10 +1,10 @@
 import React from 'react';
-import { Plus, Moon, Sun, WifiOff, LogOut } from 'lucide-react';
+import { Moon, Sun, WifiOff, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useSync } from '../../context/SyncContext';
 
-export const Header = ({ onQuickAdd }) => {
+export const Header = () => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { isOnline, offlineQueue } = useSync();
@@ -22,7 +22,7 @@ export const Header = ({ onQuickAdd }) => {
               DayTrack
             </span>
             <span className="text-[10px] text-slate-400 font-medium leading-none mt-0.5">
-              {user ? `Hi, ${user.name.split(' ')[0]}` : 'Tasks & DSA'}
+              {user ? `Hi, ${user.name.split(' ')[0]} · DSA Sheet` : 'DSA Sheet Tracker'}
             </span>
           </div>
         </div>
@@ -44,28 +44,13 @@ export const Header = ({ onQuickAdd }) => {
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Quick Sign out on mobile header */}
           <button
             onClick={logout}
-            className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-rose-500 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-500 hover:bg-rose-50/70 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/30 transition-colors"
             title="Sign out"
           >
             <LogOut className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => {
-              const inlineInput = document.getElementById('task-input');
-              if (inlineInput) {
-                inlineInput.focus();
-              } else if (onQuickAdd) {
-                onQuickAdd();
-              }
-            }}
-            className="hidden sm:inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow-xs active:scale-95 transition-all cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Add Task</span>
+            <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>
       </div>

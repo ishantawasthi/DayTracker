@@ -44,7 +44,7 @@ export const RegisterPage = () => {
             Create Your Account
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Get instant access with pre-configured 10-7 job & study routines
+            Sign up to track your DSA Sheet progress
           </p>
         </div>
 
